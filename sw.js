@@ -1,12 +1,12 @@
-const edition='c5ab8e185a479bd2';
-const entries=[{"path":"index.html","digest":"6de0935944cbf89b5b4c0b1d676ecf31567f58233629a07a45dcabb2e46f9231"},{"path":"map/index.html","digest":"9f0ee8a4215d882e1f5b9b974bec9ac8fee029189a0f038aadbd2ddc8910d4df"},{"path":"banna/index.html","digest":"330a00fc3214cb801be97b697202b189086089e9d5a7db55882725066cd85cbe"},{"path":"beihai/index.html","digest":"03de49976d601de31fceb0bbd4cac6ae4d4d1aafe1f6e7d87d550fb9a47be751"},{"path":"map/media/banna-93bf0ff783.webp","digest":"93bf0ff78366716212463bb2a5c26ea93784f02fd0f59f38bd59c9284ed1661f"},{"path":"map/media/beihai-359a05422f.webp","digest":"359a05422f940956f09e06f50add19aac5c8ed6a45d81172730817a7ce1874be"}];
+const edition='b8416a1573b0f8e2';
+const entries=[{"path":"index.html","digest":"705a2f104d9cd21fec9518d15b08a0480b485e7f304372ba21e0639344af572b"},{"path":"map/index.html","digest":"e7cfe81a737444d67ae1bf03acb177639d57df4d5ebc8638c39a7e5943770ea9"},{"path":"banna/index.html","digest":"330a00fc3214cb801be97b697202b189086089e9d5a7db55882725066cd85cbe"},{"path":"beihai/index.html","digest":"03de49976d601de31fceb0bbd4cac6ae4d4d1aafe1f6e7d87d550fb9a47be751"},{"path":"map/media/banna-93bf0ff783.webp","digest":"93bf0ff78366716212463bb2a5c26ea93784f02fd0f59f38bd59c9284ed1661f"},{"path":"map/media/beihai-359a05422f.webp","digest":"359a05422f940956f09e06f50add19aac5c8ed6a45d81172730817a7ce1874be"},{"path":"sanjiang/index.html","digest":"4f6b44430c9fa00cb7745c9aae001ed9019f3718ea20d855394f3feed4a79b39"},{"path":"sanjiang/cover.webp","digest":"c6831b8df9f277c907232a6aaae5c5d7de8e7debc60ad37c902a633e8f500a64"}];
 const scope=self.registration.scope;
 const prefix='family-roadbook-'+new URL(scope).pathname;
 const metaKey=scope+'__offline_version';
 const storeName=prefix+edition;
 const slots=new Map(entries.map(e=>[new URL(e.path,scope).pathname,e.path]));
 slots.set(new URL(scope).pathname,'index.html');
-for(const dir of ['banna','beihai','map'])slots.set(new URL(dir+'/',scope).pathname,dir+'/index.html');
+for(const dir of ['banna','beihai','map','sanjiang'])slots.set(new URL(dir+'/',scope).pathname,dir+'/index.html');
 
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
