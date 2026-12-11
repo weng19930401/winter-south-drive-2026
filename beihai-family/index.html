@@ -864,6 +864,7 @@ window.mountFamilyMap = prepareMap;
     const legButtons = [...root.querySelectorAll('[data-ft-leg]')];
     const lastLeg = new Map();
     let selectedLeg = null;
+    let customKm = null;
     const trips = budget ? null : {fill:meter.querySelector('[data-meter=fill]'), interval:meter.querySelector('[data-meter=interval]'), floor:meter.querySelector('[data-meter=floor]')};
     const plans = budget ? {a:defaults, b:highBudget} : bands;
 
@@ -954,6 +955,9 @@ window.mountFamilyMap = prepareMap;
       if (selectedLeg) {
         lastLeg.set(day, selectedLeg);
         controls.legKm.value = selectedLeg.dataset.km;
+      } else {
+        if (customKm === null) customKm = controls.legKm.value;
+        controls.legKm.value = customKm;
       }
     }
     for (const node of dayButtons) node.addEventListener('click', () => {
@@ -966,12 +970,15 @@ window.mountFamilyMap = prepareMap;
     });
     for (const button of picks) button.addEventListener('click',() => {write(plans[button.dataset.preset]);update();});
     for (const input of inputs) input.addEventListener('input',() => {
-      if (input.name==='legKm' && selectedLeg && selectedLeg.dataset.km!==input.value) chooseRoute('custom');
+      if (input.name==='legKm' && (!selectedLeg || selectedLeg.dataset.km!==input.value)) {
+        customKm=input.value;
+        if (selectedLeg) chooseRoute('custom');
+      }
       update();
     });
     root.querySelector('[data-reset]').addEventListener('click',() => {
       write(defaults);
-      if (!budget) {lastLeg.clear();chooseRoute('24');}
+      if (!budget) {lastLeg.clear();customKm=null;chooseRoute('24');}
       update();
     });
     if (!budget) chooseRoute('24');
